@@ -42,17 +42,9 @@ dat_temp      <- as.data.frame(raster_temp,      xy = TRUE)
 dat_rain      <- as.data.frame(raster_rain,      xy = TRUE)
 ```
 
-We can then merge these into one `data.frame` by exploiting the `Reduce` function. There is probably an easier way to do this, since `Reduce` requires a second argument that complicates it a little bit. Here is a function that can merge the `data.frame`s, then delete it from your environment.
+We can then merge these into one `data.frame` with the `Reduce` function.
 ```r
-# create a merge function for `Reduce` to use
-merge_func <- function(x, y)
-  merge(x, y, by=c("x", "y"), all=TRUE)
-
-# merge the data.frames with `Reduce`
-dat <- Reduce(merge_func, list(dat_terrain, dat_landcover, dat_temp, dat_rain))
-
-# remove the temporary merging function, along with the data.frames we used to create the original rasters
-rm(merge_func, dat_terrain, dat_landcover, dat_temp, dat_rain)
+dat <- Reduce(merge, list(dat_terrain, dat_landcover, dat_temp, dat_rain))
 ```
 
 ### 2. Running the function
