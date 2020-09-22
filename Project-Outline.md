@@ -6,8 +6,8 @@ Each numbered section represents a separate function to be created. A green chec
    * Define dependent and independent variables for regression
    * Define which land covers are spreading, and which are susceptible to the spread
       * Since the inputs will be rasters, the land covers should be numerically coded, but the code should automatically be able to accept character strings (e.g. “Non-native forest”) as inputs as well
-   * Spread rate of non-native land covers,  r_s∈[0,1]
-   * Recharge ratio: the ratio of water yield that becomes aquifer recharge, r_r∈[0,1]
+   * Spread rate of non-native land covers,  <img src="https://render.githubusercontent.com/render/math?math=r_s\in [0,1]">
+   * Recharge ratio: the ratio of water yield that becomes aquifer recharge, <img src="https://render.githubusercontent.com/render/math?math=r_r\in [0,1]">
    * User will be required to make various adjustments as necessary specific to their project
       * E.g. elevation-based LAI adjustments when pixel changes from one landcover to another
 1. :heavy_check_mark: Regression of ET onto covariates
