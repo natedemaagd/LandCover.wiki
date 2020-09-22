@@ -1,6 +1,6 @@
 Each numbered section represents a separate function to be created. A green check :heavy_check_mark: indicates that function is completed and the test version is available in the `LandCover` package. Construction symbols :construction: indicate the function is being worked on, and a red sign :no_entry: means the function has not been started yet.
 
-1. 🚧 : Input requirements from user
+1. :construction: : Input requirements from user
    * Rasters of all dependent and independent variables
       * If needed, USER needs to adjust extent, resolution, and projection of input rasters so they match one another
    * Define dependent and independent variables for regression
