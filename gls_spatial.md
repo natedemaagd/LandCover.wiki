@@ -14,7 +14,7 @@ dat <- expand.grid(x = 1:20, y = 1:20, KEEP.OUT.ATTRS = FALSE)
 dat$elevation <- with(dat, 50 + 2*x + 5*y + rnorm(nrow(dat), sd = 7))
 dat$landcover <- rep(c(1, 2), each = nrow(dat)/2)
 dat$temp      <- with(dat, (-0.7*(0.5*elevation + 0.3*y - 0.5*x + rnorm(nrow(dat)))))
-dat$ET      <- with(dat, ( 0.7*(2*temp   + 0.5*y - 1.0*x + ifelse(landcover == 'lc1', +20, 0) + rnorm(nrow(dat)))))
+dat$ET        <- with(dat, ( 0.7*(2*temp   + 0.5*y - 1.0*x + ifelse(landcover == 'lc1', +20, 0) + rnorm(nrow(dat)))))
 ```
 <img src="https://github.com/natedemaagd/LandCover/blob/master/Figures/raster_plots.png" alt="raster_plots" width="600">
 
