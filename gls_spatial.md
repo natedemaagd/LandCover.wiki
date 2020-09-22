@@ -3,18 +3,18 @@ The function `gls_spatial` function will be the first step in creating a landcov
 
 ## Example
 
-Suppose we have a `data.frame` with the variables `x`, `y`, `elevation`, `landcover`, `temp`, and `rain`.
+Suppose we have a `data.frame` with the variables `x`, `y`, `elevation`, `landcover`, `temp`, and `ET` (evapotranspiration). We may be interested in how these variables interact with one another within a given landcover.
 ```r
 set.seed(42)
 
 # initialize data.frame with coordinates
 dat <- expand.grid(x = 1:20, y = 1:20, KEEP.OUT.ATTRS = FALSE)
 
-# create some data: elevation, landcover, and temp/rain dependent on elevation and landcover
+# create some data: elevation, landcover, temperature dependent on temperature, and ET dependent on temperature and landcover
 dat$elevation <- with(dat, 50 + 2*x + 5*y + rnorm(nrow(dat), sd = 7))
 dat$landcover <- rep(c(1, 2), each = nrow(dat)/2)
-dat$temp      <- with(dat, (-0.7*(0.5*elevation + 0.3*y - 0.5*x + ifelse(landcover == 'lc1', -30, 0) + rnorm(nrow(dat)))))
-dat$rain      <- with(dat, ( 0.7*(2*elevation   + 0.5*y - 1.0*x + ifelse(landcover == 'lc1', +20, 0) + rnorm(nrow(dat)))))
+dat$temp      <- with(dat, (-0.7*(0.5*elevation + 0.3*y - 0.5*x + rnorm(nrow(dat)))))
+dat$ET      <- with(dat, ( 0.7*(2*temp   + 0.5*y - 1.0*x + ifelse(landcover == 'lc1', +20, 0) + rnorm(nrow(dat)))))
 ```
 <img src="https://github.com/natedemaagd/LandCover/blob/master/Figures/raster_plots.png" alt="raster_plots" width="600">
 
@@ -26,12 +26,12 @@ dat$rain      <- with(dat, ( 0.7*(2*elevation   + 0.5*y - 1.0*x + ifelse(landcov
 Easy! Skip to section [2](https://github.com/natedemaagd/LandCover/wiki/gls_spatial#2-running-the-function) below where we run the regressions
 
 #### 1.2 If you are starting with `raster`s
-If you start with `raster`s instead of a `data.frame`, you'll need to convert and merge them into a `data.frame` for the function to work. Suppose you have four rasters, `raster_terrain`, `raster_landcover`, `raster_temp`, and `raster_rain`. Below is the code to convert the `data.frame` above into rasters if you'd like to use rasters with the same data (that is, this doesn't usually have to be done. I'm creating the rasters from the data above).
+If you start with `raster`s instead of a `data.frame`, you'll need to convert and merge them into a `data.frame` for the function to work. Suppose you have four rasters, `raster_terrain`, `raster_landcover`, `raster_temp`, and `raster_ET`. Below is the code to convert the `data.frame` above into rasters if you'd like to use rasters with the same data (that is, this doesn't usually have to be done. I'm creating the rasters from the data above).
 ```r
 raster_terrain   <- rasterFromXYZ(dat[c('x', 'y', 'elevation')])
 raster_landcover <- rasterFromXYZ(dat[c('x', 'y', 'landcover')])
 raster_temp      <- rasterFromXYZ(dat[c('x', 'y', 'temp')])
-raster_rain      <- rasterFromXYZ(dat[c('x', 'y', 'rain')])
+raster_ET      <- rasterFromXYZ(dat[c('x', 'y', 'ET')])
 ```
 
 To convert the rasters to `data.frame`s, use the `raster::as.data.frame()` function. Be sure to keep the coordinates by specifying `xy = TRUE`!
@@ -39,19 +39,19 @@ To convert the rasters to `data.frame`s, use the `raster::as.data.frame()` funct
 dat_terrain   <- as.data.frame(raster_terrain,   xy = TRUE)
 dat_landcover <- as.data.frame(raster_landcover, xy = TRUE)
 dat_temp      <- as.data.frame(raster_temp,      xy = TRUE)
-dat_rain      <- as.data.frame(raster_rain,      xy = TRUE)
+dat_ET        <- as.data.frame(raster_ET,        xy = TRUE)
 ```
 
 We can then merge these into one `data.frame` with the `Reduce` function.
 ```r
-dat <- Reduce(merge, list(dat_terrain, dat_landcover, dat_temp, dat_rain))
+dat <- Reduce(merge, list(dat_terrain, dat_landcover, dat_temp, dat_ET))
 ```
 
 ### 2. Running the function
-Setting up the data for the example was more complicated than actually running the function once you have a `data.frame`. To run the function, you'll need to specify, at a minimum, the data, the name of the landcover variable in the data, a vector of specific landcover values for which you want regression results, a regression formula, and the error formula (the coordinates from the data). For our example, let's say we want to test both landcover types, `1` and `2`. For each type of landcover, we might be interested in analyzing the relationship between rain, elevation, and temperature. We would set up the function like this:
+Setting up the data for the example was more complicated than actually running the function once you have a `data.frame`. To run the function, you'll need to specify, at a minimum, the data, the name of the landcover variable in the data, a vector of specific landcover values for which you want regression results, a regression formula, and the error formula (the coordinates from the data). For our example, let's say we want to test both landcover types, `1` and `2`. For each type of landcover, we might be interested in analyzing the relationship between ET, elevation, and temperature. We would set up the function like this:
 ```r
 regression_results <- gls_spatial(data = dat, landcover_varname = 'landcover', landcover_vec = c(1,2),
-                                  reg_formula = rain ~ elevation + temp, error_formula = ~ x + y)
+                                  reg_formula = ET ~ elevation + temp, error_formula = ~ x + y)
 ```
 We specify the name of the landcover variable in our data, and which types of landcover within that variable we want to test. Then, we specify the regression formula using the standard `R` sytax, along with the error formula which contains our coordinate variables. Note that the `landcover_varname` is a character string. Our `landcover_vec` contains numerical values since they came from a raster, but if you start with a `data.frame`, the function will also accept a vector of character strings. By default the function will run in parallel, using `max(# of cores in your computer -1, 5)` cores. It will not use more than 5 cores because there are only 5 types of spatial correlation structures tested.
 
@@ -71,6 +71,6 @@ summary(regression_results[[2]])
 
 To see the effect of the spatial correlation (and difference between `lm()` and `gls()` in general), compare these results to the results of the linear model:
 ```r
-summary(lm(data = dat[dat$landcover == 1,], formula = rain ~ elevation + temp))
-summary(lm(data = dat[dat$landcover == 2,], formula = rain ~ elevation + temp))
+summary(lm(data = dat[dat$landcover == 1,], formula = ET ~ elevation + temp))
+summary(lm(data = dat[dat$landcover == 2,], formula = ET ~ elevation + temp))
 ```
