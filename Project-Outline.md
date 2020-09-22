@@ -10,7 +10,7 @@ Each numbered section represents a separate function to be created. A green chec
    * Recharge ratio: the ratio of water yield that becomes aquifer recharge, <img src="https://render.githubusercontent.com/render/math?math=r_r\in [0,1]">
    * User will be required to make various adjustments as necessary specific to their project
       * E.g. elevation-based LAI adjustments when pixel changes from one landcover to another
-1. :heavy_check_mark: Regression of ET onto covariates
+1. :heavy_check_mark: [Regression of ET onto covariates](https://github.com/natedemaagd/LandCover/wiki/gls_spatial)
    * For each specified land cover, code will run regression of ET onto covariates
    * Code will automatically consider available types of spatial autocorrelation and choose the best fit based on AIC/BIC values
       * Test linear, Gaussian, ratio, spherical, and exponential errors
