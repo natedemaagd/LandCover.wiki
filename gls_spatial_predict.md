@@ -59,8 +59,8 @@ ET_predicted_ALL_raster  <- gls_spatial_predict(data = dat, reg_results = regres
                                                 landcover_varname = 'landcover', landcover_val = 'ALL',
                                                 return_raster = TRUE, x_coords = dat$x, y_coords = dat$y)
 
-# code to plot using standard plot() function
-plot(ET_predicted_lc1_raster)
-plot(ET_predicted_ALL_raster)
+# raster showing change in predicted values when landcover `1` takes over landcover `2`
 plot(ET_predicted_lc1_raster - ET_predicted_ALL_raster)
 ```
+
+![ET_predicted_change_raster](https://github.com/natedemaagd/LandCover/blob/master/Figures/ET_predicted_change_raster.png)
