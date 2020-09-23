@@ -12,6 +12,14 @@ dat$ET_predicted <- foreach(i = 1:nrow(dat), .combine = 'c') %dopar% {
 ```
 What this code does is add a vector called `ET_predicted` to our `dat` data. It runs in a parallel `foreach` loop, and the command `.combine = 'c'` ensures the result is returned as a vector instead of a list. This loop goes through each row of `dat` and applies the `gls_spatial_predict` function using the regression results we got from `gls_spatial`. Note that, normally, we give a specific landcover value in the third argument to apply a predicted value for a pixel should that landcover invade it. However, here, we want the predicted `ET` value with whatever landcover exists there *today*, so we tell the function to use whatever landcover exists at pixel `i` (that is, the value at row `i` and column `landcover` of the data).
 
+If you want, you can check how good of a fit your predicted values are before you continue. All we do is plot the residuals with the code below. 
+```r
+plot_PredictedVsActual <- ggplot(data = dat) +
+  geom_histogram(aes(x = ET - ET_predicted, fill = as.character(landcover), color = as.character(landcover)), alpha = 0.5, bins = 40) +
+  geom_vline(xintercept = 0, linetype = 'longdash') +
+  labs(x = TeX('$ET - \\widehat{ET}$'), y = 'Number of pixels', fill = 'Landcover', color = 'Landcover')
 
+plot_PredictedVsActual
+```
 
-<img src=Figures/plot_PredictedVsActual.png alt="plot_PredictedVsActual" width="600">
+<img src="https://github.com/natedemaagd/LandCover/blob/master/Figures/plot_PredictedVsActual.png" alt="plot_PredictedVsActual" width="600">
