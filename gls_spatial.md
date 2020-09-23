@@ -3,18 +3,42 @@ The function `gls_spatial` function will be the first step in creating a landcov
 
 ## Example
 
-Suppose we have a `data.frame` with the variables `x`, `y`, `elevation`, `landcover`, `temp`, and `ET` (evapotranspiration). We may be interested in how these variables interact with one another within a given landcover.
+For the entire tutorial, we use a few functions from other packages. We also set a seed so that randomly-generated values are the same each time we run the code. Here's what we'll need to start; you may need to install some of these packages if you don't have them already.
 ```r
 set.seed(1)
+library(LandCover); library(gridExtra); library(ggplot2); library(raster); library(foreach)
+```
 
+Suppose we have a `data.frame` with the variables `x`, `y`, `elevation`, `landcover`, `temp`, and `ET` (evapotranspiration). We may be interested in how these variables interact with one another within a given landcover.
+```r
 # initialize data.frame with coordinates
 dat <- expand.grid(x = 1:20, y = 1:20, KEEP.OUT.ATTRS = FALSE)
+
 
 # create some data: elevation, landcover, and temp/ET dependent on elevation and landcover
 dat$elevation <- with(dat, 50 + 2*x + 5*y + rnorm(nrow(dat), sd = 7))
 dat$landcover <- rep(c(1, 2), each = nrow(dat)/2)
 dat$temp      <- with(dat, (120-0.7*(0.5*elevation + 0.3*y - 0.5*x + ifelse(landcover == 'lc1', -30, 0) + rnorm(nrow(dat)))))
 dat$ET        <- with(dat, (   -0.4*(-2*temp       + 0.5*y - 1.0*x + ifelse(landcover == 'lc1', +20, 0) + rnorm(nrow(dat)))))
+
+
+# create plots of variables
+plot_elevation <- ggplot(data = dat) + geom_raster(aes(x = x, y=y, fill = elevation)) + scale_fill_gradientn(colors = terrain.colors(5)) +
+                      coord_equal() + labs(title = 'Elevation data')
+
+plot_temp      <- ggplot(data = dat) + geom_raster(aes(x = x, y=y, fill = temp))      + scale_fill_gradient(low = "green", high = "darkorange") + 
+                      coord_equal() + labs(title = 'Temperature data')
+
+plot_ET        <- ggplot(data = dat) + geom_raster(aes(x = x, y=y, fill = ET))        + scale_fill_gradient(low = "tan", high = "red") + 
+                      coord_equal() + labs(title = 'ET data')
+
+plot_landcover <- ggplot(data = dat) + geom_raster(aes(x = x, y=y, fill = as.character(landcover))) + coord_equal() + labs(title = 'Landcover data') + 
+                      scale_fill_discrete(name = 'landcover')
+
+
+# combine all figures onto one plot
+plot_grid <- grid.arrange(plot_elevation, plot_temp, plot_ET, plot_landcover, ncol=2)
+plot_grid
 ```
 <img src="https://github.com/natedemaagd/LandCover/blob/master/Figures/raster_plots.png" alt="raster_plots" width="600">
 
