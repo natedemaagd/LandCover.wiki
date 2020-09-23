@@ -23,14 +23,14 @@ dat$ET        <- with(dat, (   -0.4*(-2*temp       + 0.5*y - 1.0*x + ifelse(land
 
 
 # create plots of variables
-plot_elevation <- ggplot(data = dat) + geom_raster(aes(x = x, y=y, fill = elevation)) + scale_fill_gradientn(colors = terrain.colors(5)) +
-                      coord_equal() + labs(title = 'Elevation data')
+plot_elevation <- ggplot(data = dat) + geom_raster(aes(x = x, y=y, fill = elevation)) +
+                      scale_fill_gradientn(colors = terrain.colors(5)) + coord_equal() + labs(title = 'Elevation data')
 
-plot_temp      <- ggplot(data = dat) + geom_raster(aes(x = x, y=y, fill = temp))      + scale_fill_gradient(low = "green", high = "darkorange") + 
-                      coord_equal() + labs(title = 'Temperature data')
+plot_temp      <- ggplot(data = dat) + geom_raster(aes(x = x, y=y, fill = temp)) +
+                      scale_fill_gradient(low = "green", high = "darkorange") + coord_equal() + labs(title = 'Temperature data')
 
-plot_ET        <- ggplot(data = dat) + geom_raster(aes(x = x, y=y, fill = ET))        + scale_fill_gradient(low = "tan", high = "red") + 
-                      coord_equal() + labs(title = 'ET data')
+plot_ET        <- ggplot(data = dat) + geom_raster(aes(x = x, y=y, fill = ET)) +
+                      scale_fill_gradient(low = "tan", high = "red") + coord_equal() + labs(title = 'ET data')
 
 plot_landcover <- ggplot(data = dat) + geom_raster(aes(x = x, y=y, fill = as.character(landcover))) + coord_equal() + labs(title = 'Landcover data') + 
                       scale_fill_discrete(name = 'landcover')
