@@ -2,7 +2,7 @@ The function `gls_spatial_predict` is used to predict values for a given landcov
 1. to predict the future values of the dependent variable after a change in landcover, and
 1. to predict expected values of the dependent variable given present-day landcover. This is important because you'll want to compare future expected values of the variable to present-day *expected* values of the function to get a better idea of the changes that might occur as landcover changes. Comparing future predicted values with today's *actual* (measured) values may result in unexpected changes because of measurement error, omitted variables, landcover mis-assignment, etc. The functions in this package will of course work whether you follow this suggestion or not.
 
-Since we already have the data, let's predict the values of the present-day value of `ET` in our example. Note that we want to get the predicted value for the given landcover, so we have to do a bit of work to make sure we return a value from the appropriate landcover regression result.
+Since we already have the data, let's predict the values of the present-day value of `ET` in our example. Note that we want to get the predicted value for the current landcover in each pixel, so we have to do a bit of work to make sure we return a value from the appropriate landcover regression result.
 ```r
 dat$ET_predicted <- foreach(i = 1:nrow(dat), .combine = 'c') %dopar% {
   
