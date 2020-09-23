@@ -10,11 +10,11 @@ set.seed(1)
 # initialize data.frame with coordinates
 dat <- expand.grid(x = 1:20, y = 1:20, KEEP.OUT.ATTRS = FALSE)
 
-# create some data: elevation, landcover, temperature dependent on temperature, and ET dependent on temperature and landcover
+# create some data: elevation, landcover, and temp/ET dependent on elevation and landcover
 dat$elevation <- with(dat, 50 + 2*x + 5*y + rnorm(nrow(dat), sd = 7))
 dat$landcover <- rep(c(1, 2), each = nrow(dat)/2)
-dat$temp      <- with(dat, (-0.7*(0.5*elevation + 0.3*y - 0.5*x + rnorm(nrow(dat)))))
-dat$ET        <- with(dat, ( 0.7*(2*temp   + 0.5*y - 1.0*x + ifelse(landcover == 'lc1', +20, 0) + rnorm(nrow(dat)))))
+dat$temp      <- with(dat, (120-0.7*(0.5*elevation + 0.3*y - 0.5*x + ifelse(landcover == 'lc1', -30, 0) + rnorm(nrow(dat)))))
+dat$ET        <- with(dat, (    0.7*(2*elevation   + 0.5*y - 1.0*x + ifelse(landcover == 'lc1', +20, 0) + rnorm(nrow(dat)))))
 ```
 <img src="https://github.com/natedemaagd/LandCover/blob/master/Figures/raster_plots.png" alt="raster_plots" width="600">
 
@@ -31,7 +31,7 @@ If you start with `raster`s instead of a `data.frame`, you'll need to convert an
 raster_terrain   <- rasterFromXYZ(dat[c('x', 'y', 'elevation')])
 raster_landcover <- rasterFromXYZ(dat[c('x', 'y', 'landcover')])
 raster_temp      <- rasterFromXYZ(dat[c('x', 'y', 'temp')])
-raster_ET      <- rasterFromXYZ(dat[c('x', 'y', 'ET')])
+raster_ET        <- rasterFromXYZ(dat[c('x', 'y', 'ET')])
 ```
 
 To convert the rasters to `data.frame`s, use the `raster::as.data.frame()` function. Be sure to keep the coordinates by specifying `xy = TRUE`!
