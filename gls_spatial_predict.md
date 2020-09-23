@@ -8,7 +8,7 @@ set.seed(1)
 library(LandCover); library(ggplot2); library(foreach)
 ```
 
-There are two options for what is returned by this function: ([**1**](https://github.com/natedemaagd/LandCover/wiki/gls_spatial_predict/_edit#1-use-the-function-to-return-a-vector-of-predicted-values)) a vector of predicted values you can add to your dataset, or ([**2**](https://github.com/natedemaagd/LandCover/wiki/gls_spatial_predict/_edit#2-use-the-function-to-return-a-raster-of-predicted-values)) a raster. We'll show both in this tutorial.
+There are two options for what is returned by this function: ([**1**](https://github.com/natedemaagd/LandCover/wiki/gls_spatial_predict#1-use-the-function-to-return-a-vector-of-predicted-values)) a vector of predicted values you can add to your dataset, or ([**2**](https://github.com/natedemaagd/LandCover/wiki/gls_spatial_predict#2-use-the-function-to-return-a-raster-of-predicted-values)) a raster. We'll show both in this tutorial.
 
 
 
