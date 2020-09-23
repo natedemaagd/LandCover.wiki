@@ -5,7 +5,7 @@ The function `gls_spatial` function will be the first step in creating a landcov
 
 Suppose we have a `data.frame` with the variables `x`, `y`, `elevation`, `landcover`, `temp`, and `ET` (evapotranspiration). We may be interested in how these variables interact with one another within a given landcover.
 ```r
-set.seed(42)
+set.seed(1)
 
 # initialize data.frame with coordinates
 dat <- expand.grid(x = 1:20, y = 1:20, KEEP.OUT.ATTRS = FALSE)
