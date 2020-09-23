@@ -15,7 +15,8 @@ What this code does is add a vector called `ET_predicted` to our `dat` data. It 
 If you want, you can check how good of a fit your predicted values are before you continue. All we do is plot the residuals with the code below. 
 ```r
 plot_PredictedVsActual <- ggplot(data = dat) +
-  geom_histogram(aes(x = ET - ET_predicted, fill = as.character(landcover), color = as.character(landcover)), alpha = 0.5, bins = 40) +
+  geom_histogram(aes(x = ET - ET_predicted, fill = as.character(landcover), color = as.character(landcover)),
+                 alpha = 0.5, bins = 40) +
   geom_vline(xintercept = 0, linetype = 'longdash') +
   labs(x = TeX('$ET - \\widehat{ET}$'), y = 'Number of pixels', fill = 'Landcover', color = 'Landcover')
 
