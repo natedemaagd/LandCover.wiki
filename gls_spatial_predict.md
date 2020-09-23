@@ -11,3 +11,7 @@ dat$ET_predicted <- foreach(i = 1:nrow(dat), .combine = 'c') %dopar% {
 }
 ```
 What this code does is add a vector called `ET_predicted` to our `dat` data. It runs in a parallel `foreach` loop, and the command `.combine = 'c'` ensures the result is returned as a vector instead of a list. This loop goes through each row of `dat` and applies the `gls_spatial_predict` function using the regression results we got from `gls_spatial`. Note that, normally, we give a specific landcover value in the third argument to apply a predicted value for a pixel should that landcover invade it. However, here, we want the predicted `ET` value with whatever landcover exists there *today*, so we tell the function to use whatever landcover exists at pixel `i` (that is, the value at row `i` and column `landcover` of the data).
+
+
+
+<img src=Figures/plot_PredictedVsActual.png alt="plot_PredictedVsActual" width="600">
