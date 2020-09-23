@@ -17,7 +17,8 @@ There are two options for what is returned by this function: ([**1**](https://gi
 
 Since we already have the data, let's predict the values of the present-day value of `ET` in our example. We specify the dataset, regression results, and the name of the landcover variable in our data. The last parameter, `landcover_val`, accepts either a specific landcover code (i.e. if you want to get predicted values for each pixel after that landcover spreads), or the character string `'ALL'`. We specify `'ALL'` here, which returns a predicted value for each pixel according to its current landcover value.
 ```r
-dat$ET_predicted_ALL <- gls_spatial_predict(data = dat, reg_results = regression_results, landcover_varname = 'landcover', landcover_val = 'ALL')
+dat$ET_predicted_ALL <- gls_spatial_predict(data = dat, reg_results = regression_results,
+                                            landcover_varname = 'landcover', landcover_val = 'ALL')
 ```
 What this code does is add a vector called `ET_predicted_ALL` to our `dat` data. The reason we would want the predicted values for the current landcover is because it will provide a better comparison to the predicted values we'll get once we change the landcover. If, instead, we compared *actual* current-day values to future predicted values, we might get some strange results due to measurement error, omitted variables, etc.
 
