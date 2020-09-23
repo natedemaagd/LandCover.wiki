@@ -12,7 +12,7 @@ dat$ET_predicted <- foreach(i = 1:nrow(dat), .combine = 'c') %dopar% {
 ```
 What this code does is add a vector called `ET_predicted` to our `dat` data. It runs in a parallel `foreach` loop, and the command `.combine = 'c'` ensures the result is returned as a vector instead of a list. This loop goes through each row of `dat` and applies the `gls_spatial_predict` function using the regression results we got from `gls_spatial`. Note that, normally, we give a specific landcover value in the third argument to apply a predicted value for a pixel should that landcover invade it. However, here, we want the predicted `ET` value with whatever landcover exists there *today*, so we tell the function to use whatever landcover exists at pixel `i` (that is, the value at row `i` and column `landcover` of the data).
 
-If you want, you can check how good of a fit your predicted values are before you continue. All we do is plot the residuals with the code below. 
+If you want, you can check how good of a fit your predicted values are before you continue. All we do is plot the residuals with the code below.
 ```r
 plot_PredictedVsActual <- ggplot(data = dat) +
   geom_histogram(aes(x = ET - ET_predicted, fill = as.character(landcover), color = as.character(landcover)),
@@ -24,3 +24,9 @@ plot_PredictedVsActual
 ```
 
 <img src="https://github.com/natedemaagd/LandCover/blob/master/Figures/plot_PredictedVsActual.png" alt="plot_PredictedVsActual" width="600">
+
+Overall, we see the model does a good job for both landcover types, with all predicted `ET` values being within +/-10 units of actual `ET`. This use of the `gls_spatial_predict` function is more complicated than we use to predict values for a single landcover. For instance, if we're concerned only about landcover type `1` (perhaps it's an invasive species that alters `ET` and therefore aquifer recharge, for example), we may just want to get predicted values of `ET` for that landcover. In that case, we can get predicted values for each pixel with a single line of code:
+```r
+dat$ET_predicted_lc1 <- gls_spatial_predict(data = dat, reg_results = regression_results, landcover = 1)
+```
+All this does is add another column to `dat` with the predicted values of `ET`, assuming each pixel has landcover `1`.
