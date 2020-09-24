@@ -3,7 +3,7 @@ This function modifies the `ggplot` function from the `ggplot2` package to make 
 
 ### `continuous`
 
-The `continuous` plot is good for plotting continuous values. For example, we can use it to plot the difference between the actual and predicted `ET` values from our running example. We can change the color scheme by passing arguments to `scale_fill_continuous`, like in the second plot.
+The `continuous` plot is good for plotting continuous values. For example, we can use it to plot the difference between the actual and predicted `ET` values from our running example. We can change the color scheme by passing arguments to `scale_fill_continuous`, like in the second plot. If you have both positive and negative values, consider adding the option `break_at_zero = TRUE` to the function to create a color scheme that diverges at 0.
 ```r
 # plot predicted ET
 LandCoverPlot(ET_predicted_diff, legend_title = 'ET difference')
