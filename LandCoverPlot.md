@@ -41,7 +41,8 @@ The `priority` plot is meant to be used to break continuous values up into categ
 LandCoverPlot(ET_predicted_diff, value_type = 'priority', decimal_points = 2)
 
 # choose custom colors
-LandCoverPlot(ET_predicted_diff, value_type = 'priority', decimal_points = 2, priority_colors = c('black', 'tan', 'orange', 'blue', 'gray', 'limegreen'))
+LandCoverPlot(ET_predicted_diff, value_type = 'priority', decimal_points = 2,
+              priority_colors = c('black', 'tan', 'orange', 'blue', 'gray', 'limegreen'))
 ```
 <img src="https://github.com/natedemaagd/LandCover/blob/master/Figures/LandCoverPlot_priority.png" alt="LandCoverPlot_priority" width="440">
 <img src="https://github.com/natedemaagd/LandCover/blob/master/Figures/LandCoverPlot_priority_changeColor.png" alt="LandCoverPlot_priority_changeColor" width="440">
