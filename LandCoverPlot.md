@@ -49,6 +49,6 @@ LandCoverPlot(ET_predicted_diff, value_type = 'priority', decimal_points = 2, le
 ```
 <img src="https://github.com/natedemaagd/LandCover/blob/master/Figures/LandCoverPlot_priority.png" alt="LandCoverPlot_priority" width="440">
 <img src="https://github.com/natedemaagd/LandCover/blob/master/Figures/LandCoverPlot_priority_changeColor.png" alt="LandCoverPlot_priority_changeColor" width="440">
-<img src="https://github.com/natedemaagd/LandCover/blob/master/Figures/LandCoverPlot_priority_changeColor.png" alt="LandCoverPlot_priority_outlier" width="440">
+<img src="https://github.com/natedemaagd/LandCover/blob/master/Figures/LandCoverPlot_priority_outlier.png" alt="LandCoverPlot_priority_outlier" width="440">
 
 See the function documentation `?LandCoverPlot` for all the options you have for this type of plot. You can customize things like the number of priority categories and number of decimal places. The function is geared toward applications like this, where there will be some pixels that change values and others that don't. The default color scheme is rainbow, with values of 0 being grayed out. If you customize the colors, the first color specified will be the color of the "No change" pixels.
