@@ -1,4 +1,4 @@
-This function modifies the `ggplot` function from the `ggplot2` package to make plotting rasters easy. There are three types of plots this function can make: `continuous`, `categorical`, and `priority`.
+This function modifies the `ggplot` function from the `ggplot2` package to make plotting rasters easy. There are three types of plots this function can make: [`continuous`](https://github.com/natedemaagd/LandCover/wiki/LandCoverPlot#continuous), [`categorical`](https://github.com/natedemaagd/LandCover/wiki/LandCoverPlot#categorical), and [`priority`](https://github.com/natedemaagd/LandCover/wiki/LandCoverPlot#priority).
 
 
 ### `continuous`
