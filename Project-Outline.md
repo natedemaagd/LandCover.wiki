@@ -1,6 +1,6 @@
 Each numbered section represents a separate function to be created. A green check :heavy_check_mark: indicates that function is completed and the test version is available in the `LandCover` package. Construction symbols :construction: indicate the function is being worked on, and a red sign :no_entry: means the function has not been started yet.
 
-1. :construction: : Input requirements from user
+1. :construction: Input requirements from user
    * Rasters of all dependent and independent variables
       * If needed, USER needs to adjust extent, resolution, and projection of input rasters so they match one another
    * Define dependent and independent variables for regression
@@ -22,9 +22,10 @@ Each numbered section represents a separate function to be created. A green chec
    * Function that predicts the values of the dependent variable using the regression results above, for a given landcover.
    * User should use this to predict current expected values of the dependent variable, and also to predict again when the landcover changes. How this is done it outlined in the wiki page for the function `gls_spatial_predict`.
    * Option to output either a vector to add to a `data.frame` or a `raster`
-1. :no_entry: Plotting function
+1. :heavy_check_mark: Plotting function
    * Function should take a raster and plot its values in ggplot, automatically formatted and polished.
    * Expand in future to allow for plotting not only values, but also priority categories (or make this its own plot function?)
+   * :construction: Fix so that you have the option of graying out values of 0 
 1. :construction: Invasion simulation
    * Create both snapshot and time series of invasion over a period of time specified by the user
       * Use Jonathan Page’s simulation code for time series
