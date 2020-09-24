@@ -11,8 +11,8 @@ LandCoverPlot(ET_predicted_diff, legend_title = 'ET difference')
 # control color scheme
 LandCoverPlot(ET_predicted_diff, legend_title = 'ET difference', low = 'blue', high = 'red')
 ```
-<img src="https://github.com/natedemaagd/LandCover/blob/master/Figures/LandCoverPlot.png" alt="LandCoverPlot" width="450">
-<img src="https://github.com/natedemaagd/LandCover/blob/master/Figures/LandCoverPlot_changeColor.png" alt="LandCoverPlot_changeColor" width="450">
+<img src="https://github.com/natedemaagd/LandCover/blob/master/Figures/LandCoverPlot.png" alt="LandCoverPlot" width="440">
+<img src="https://github.com/natedemaagd/LandCover/blob/master/Figures/LandCoverPlot_changeColor.png" alt="LandCoverPlot_changeColor" width="440">
 
 
 ### `categorical`
