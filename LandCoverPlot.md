@@ -11,5 +11,22 @@ LandCoverPlot(ET_predicted_diff, legend_title = 'ET difference')
 # control color scheme
 LandCoverPlot(ET_predicted_diff, legend_title = 'ET difference', low = 'blue', high = 'red')
 ```
-![LandCoverPlot](https://github.com/natedemaagd/LandCover/blob/master/Figures/LandCoverPlot.png)
-![LandCoverPlot_changeColor](https://github.com/natedemaagd/LandCover/blob/master/Figures/LandCoverPlot_changeColor.png)
+<img src="https://github.com/natedemaagd/LandCover/blob/master/Figures/LandCoverPlot.png" alt="LandCoverPlot" width="600">
+<img src="https://github.com/natedemaagd/LandCover/blob/master/Figures/LandCoverPlot_changeColor.png" alt="LandCoverPlot_changeColor" width="600">
+
+
+### `categorical`
+
+The `categorical` plot is good for plotting discrete data, like a map of landcovers. We can change the colors by passing the `RColorBrewer` options, `RColorBrewer_type` and `RColorBrewer_palette`.
+```r
+# create landcover raster
+lc_raster <- rasterFromXYZ(data.frame(x = dat$x, y = dat$y, z = dat$landcover))
+
+# plot
+LandCoverPlot(lc_raster, value_type = 'categorical', legend_title = 'Landcover type')
+
+# change color palette
+LandCoverPlot(lc_raster, value_type = 'categorical', legend_title = 'Landcover type', RColorBrewer_palette = 'set3')
+```
+<img src="https://github.com/natedemaagd/LandCover/blob/master/Figures/LandCoverPlot_categorical.png" alt="LandCoverPlot_categorical" width="600">
+<img src="https://github.com/natedemaagd/LandCover/blob/master/Figures/LandCoverPlot_categorical_changeColor.png" alt="LandCoverPlot_categorical_changeColor" width="600">
