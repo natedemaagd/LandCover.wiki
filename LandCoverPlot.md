@@ -26,7 +26,7 @@ lc_raster <- rasterFromXYZ(data.frame(x = dat$x, y = dat$y, z = dat$landcover))
 LandCoverPlot(lc_raster, value_type = 'categorical', legend_title = 'Landcover type')
 
 # change color palette
-LandCoverPlot(lc_raster, value_type = 'categorical', legend_title = 'Landcover type', RColorBrewer_palette = 'set3')
+LandCoverPlot(lc_raster, value_type = 'categorical', legend_title = 'Landcover type', RColorBrewer_palette = 'Set3')
 ```
 <img src="https://github.com/natedemaagd/LandCover/blob/master/Figures/LandCoverPlot_categorical.png" alt="LandCoverPlot_categorical" width="440">
 <img src="https://github.com/natedemaagd/LandCover/blob/master/Figures/LandCoverPlot_categorical_changeColor.png" alt="LandCoverPlot_categorical_changeColor" width="440">
