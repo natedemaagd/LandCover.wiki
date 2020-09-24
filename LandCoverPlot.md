@@ -35,16 +35,20 @@ LandCoverPlot(lc_raster, value_type = 'categorical', legend_title = 'Landcover t
 
 ### `priority`
 
-The `priority` plot is meant to be used to break continuous values up into categories. For example, we can use the change in `ET` values from the [`continuous`](https://github.com/natedemaagd/LandCover/wiki/LandCoverPlot#continuous) plot above, but break the values up like so:
+The `priority` plot is meant to be used to break continuous values up into categories. For example, we can use the change in `ET` values from the [`continuous`](https://github.com/natedemaagd/LandCover/wiki/LandCoverPlot#continuous) plot above, but break the values to create priority categories. You can specify a `priority_outlier_value` if there are outlier(s) affecting the scale of the extreme categories.
 ```r
 # plot
-LandCoverPlot(ET_predicted_diff, value_type = 'priority', decimal_points = 2)
+LandCoverPlot(ET_predicted_diff, value_type = 'priority', decimal_points = 2, legend_title = 'Change in ET')
 
 # choose custom colors
-LandCoverPlot(ET_predicted_diff, value_type = 'priority', decimal_points = 2,
+LandCoverPlot(ET_predicted_diff, value_type = 'priority', decimal_points = 2, legend_title = 'Change in ET'
               priority_colors = c('black', 'tan', 'orange', 'blue', 'gray', 'limegreen'))
+
+# specify an outlier
+LandCoverPlot(ET_predicted_diff, value_type = 'priority', decimal_points = 2, legend_title = 'Change in ET', priority_outlier_value = 1)
 ```
 <img src="https://github.com/natedemaagd/LandCover/blob/master/Figures/LandCoverPlot_priority.png" alt="LandCoverPlot_priority" width="440">
 <img src="https://github.com/natedemaagd/LandCover/blob/master/Figures/LandCoverPlot_priority_changeColor.png" alt="LandCoverPlot_priority_changeColor" width="440">
+<img src="https://github.com/natedemaagd/LandCover/blob/master/Figures/LandCoverPlot_priority_changeColor.png" alt="LandCoverPlot_priority_outlier" width="440">
 
 See the function documentation `?LandCoverPlot` for all the options you have for this type of plot. You can customize things like the number of priority categories and number of decimal places. The function is geared toward applications like this, where there will be some pixels that change values and others that don't. The default color scheme is rainbow, with values of 0 being grayed out. If you customize the colors, the first color specified will be the color of the "No change" pixels.
