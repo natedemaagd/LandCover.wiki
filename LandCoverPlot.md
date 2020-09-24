@@ -45,7 +45,8 @@ LandCoverPlot(ET_predicted_diff, value_type = 'priority', decimal_points = 2, le
               priority_colors = c('black', 'tan', 'orange', 'blue', 'gray', 'limegreen'))
 
 # specify an outlier
-LandCoverPlot(ET_predicted_diff, value_type = 'priority', decimal_points = 2, legend_title = 'Change in ET', priority_outlier_value = 1)
+LandCoverPlot(ET_predicted_diff, value_type = 'priority', decimal_points = 2, legend_title = 'Change in ET',
+              priority_outlier_value = 1)
 ```
 <img src="https://github.com/natedemaagd/LandCover/blob/master/Figures/LandCoverPlot_priority.png" alt="LandCoverPlot_priority" width="440">
 <img src="https://github.com/natedemaagd/LandCover/blob/master/Figures/LandCoverPlot_priority_changeColor.png" alt="LandCoverPlot_priority_changeColor" width="440">
