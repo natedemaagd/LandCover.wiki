@@ -35,7 +35,7 @@ plot_PredictedVsActual
 
 <img src="https://github.com/natedemaagd/LandCover/blob/master/Figures/plot_PredictedVsActual.png" alt="plot_PredictedVsActual" width="600">
 
-Overall, we see the model does a good job for both landcover types, with all predicted `ET` values, <img src="https://render.githubusercontent.com/render/math?math=\widehat{ET}">, being within +/-10 units of actual `ET`. This use of the `gls_spatial_predict` function is more complicated than we use to predict values for a single landcover. For instance, if we're concerned only about landcover type `1` (perhaps it's an invasive species that alters `ET` and therefore aquifer recharge, for example), we may just want to get predicted values of `ET` for that landcover. In that case, we can get predicted values for each pixel with a single line of code:
+Overall, we see the model does a good job for both landcover types, with all predicted `ET` values, <img src="https://render.githubusercontent.com/render/math?math=\widehat{ET}">, being within +/-10 units of actual `ET`. This function can also be used to give predicted values, assuming a single landcover covers the entire raster. For instance, if we're concerned only about landcover type `1` (perhaps it's an invasive species that alters `ET` and therefore aquifer recharge, for example), we may just want to get predicted values of `ET` for that landcover assuming it invades each pixel. In that case, we can get predicted values for each pixel with a single line of code:
 ```r
 dat$ET_predicted_lc1 <- gls_spatial_predict(data = dat, reg_results = regression_results,
                                             landcover_varname = 'landcover', landcover_val = 1)
