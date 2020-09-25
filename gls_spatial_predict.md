@@ -20,7 +20,7 @@ Since we already have the data, let's predict the values of the present-day valu
 dat$ET_predicted_ALL <- gls_spatial_predict(data = dat, reg_results = regression_results,
                                             landcover_varname = 'landcover', landcover_val = 'ALL')
 ```
-What this code does is add a vector called `ET_predicted_ALL` to our `dat` data. The reason we would want the predicted values for the current landcover is because it will provide a better comparison to the predicted values we'll get once we change the landcover. If, instead, we compared *actual* current-day values to future predicted values, we might get some strange results due to measurement error, omitted variables, etc.
+In the example code above, we add a vector called `ET_predicted_ALL` to our `dat` data. The reason we would want the predicted values for the current landcover is because it will provide a better comparison to the predicted values we'll get once we change the landcover. If, instead, we compared *actual* current-day values to future predicted values, we might get some strange results due to measurement error, omitted variables, etc.
 
 If you want, you can check how good of a fit your predicted values are before you continue. All we do is plot the residuals with the code below.
 ```r
