@@ -39,7 +39,8 @@ LandCoverPlot(lc_raster, value_type = 'categorical', legend_title = 'Landcover t
 The `priority` plot is meant to be used to break continuous values up into categories. For example, we can use the change in `ET` values from the [`continuous`](https://github.com/natedemaagd/LandCover/wiki/LandCoverPlot#continuous) plot above, but break the values to create priority categories. You can specify a `priority_outlier_value` if there are outlier(s) affecting the scale of the extreme categories.
 ```r
 # plot
-LandCoverPlot(ET_predicted_diff, value_type = 'priority', decimal_points = 2, legend_title = 'Change in ET', font_size = 15)
+LandCoverPlot(ET_predicted_diff, value_type = 'priority', decimal_points = 2, legend_title = 'Change in ET',
+              font_size = 15)
 
 # choose custom colors
 LandCoverPlot(ET_predicted_diff, value_type = 'priority', decimal_points = 2, legend_title = 'Change in ET',
