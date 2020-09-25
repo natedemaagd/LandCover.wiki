@@ -17,7 +17,7 @@ LandCoverPlot(ET_predicted_diff, font_size = 15, legend_title = 'ET difference',
 
 ### `categorical`
 
-The `categorical` plot is good for plotting discrete data, like a map of landcovers. We can change the colors by passing the `RColorBrewer` options, `RColorBrewer_type` and `RColorBrewer_palette`.
+The `categorical` plot is good for plotting discrete data, like a map of landcovers. We can change the colors by passing the `RColorBrewer` options, `RColorBrewer_type` and `RColorBrewer_palette`. See `?RColorBrewer` in `R` or [this](https://www.datanovia.com/en/blog/the-a-z-of-rcolorbrewer-palette/) site for all the color palettes available.
 ```r
 # create landcover raster
 lc_raster <- rasterFromXYZ(data.frame(x = dat$x, y = dat$y, z = dat$landcover))
