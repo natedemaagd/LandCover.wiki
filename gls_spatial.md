@@ -47,25 +47,16 @@ plot_grid
 Easy! Skip to section [2](https://github.com/natedemaagd/LandCover/wiki/gls_spatial#2-running-the-function) below where we run the regressions
 
 #### 1.2 If you are starting with `raster`s
-If you start with `raster`s instead of a `data.frame`, you'll need to convert and merge them into a `data.frame` for the function to work. Suppose you have four rasters, `raster_terrain`, `raster_landcover`, `raster_temp`, and `raster_ET`. Below is the code to convert the `data.frame` above into rasters if you'd like to use rasters with the same data (that is, this doesn't usually have to be done. I'm creating the rasters from the data above).
+If you start with `raster`s instead of a `data.frame`, you'll need to convert and merge them into a `data.frame` for the function to work. Suppose you have four rasters, `raster_terrain`, `raster_landcover`, `raster_temp`, and `raster_ET`. You can use the `rasters_to_dataframe()` function from this package to accomplish this in one step.
 ```r
+# create rasters using the data above
 raster_terrain   <- rasterFromXYZ(dat[c('x', 'y', 'elevation')])
 raster_landcover <- rasterFromXYZ(dat[c('x', 'y', 'landcover')])
 raster_temp      <- rasterFromXYZ(dat[c('x', 'y', 'temp')])
 raster_ET        <- rasterFromXYZ(dat[c('x', 'y', 'ET')])
-```
 
-To convert the rasters to `data.frame`s, use the `raster::as.data.frame()` function. Be sure to keep the coordinates by specifying `xy = TRUE`!
-```r
-dat_terrain   <- as.data.frame(raster_terrain,   xy = TRUE)
-dat_landcover <- as.data.frame(raster_landcover, xy = TRUE)
-dat_temp      <- as.data.frame(raster_temp,      xy = TRUE)
-dat_ET        <- as.data.frame(raster_ET,        xy = TRUE)
-```
-
-We can then merge these into one `data.frame` with the `Reduce` function.
-```r
-dat <- Reduce(merge, list(dat_terrain, dat_landcover, dat_temp, dat_ET))
+# convert rasters to data.frame
+dat <- rasters_to_dataframe(raster_terrain, raster_landcover, rater_temp, raster_ET)
 ```
 
 ### 2. Running the function
