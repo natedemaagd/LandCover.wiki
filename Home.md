@@ -2,6 +2,7 @@ Welcome to the LandCover wiki! Here, I store all of the documentation and exampl
 
 ## Function documentation
 These functions are listed in the suggested order for your workflow. The examples in the pages mirror those in the [tutorial](R/LandCover-example.Rmd).
+`.[`rasters_to_dataframe`](https://github.com/natedemaagd/LandCover/wiki/rasters_to_dataframe) Convert `raster`s into a single `data.frame`.
 1. [`gls_spatial`](https://github.com/natedemaagd/LandCover/wiki/gls_spatial) Run a spatial GLS model that chooses the best correlation structure based on model AIC.
 1. [`gls_spatial_predict`](https://github.com/natedemaagd/LandCover/wiki/gls_spatial_predict) Predict values using results from [`gls_spatial`](https://github.com/natedemaagd/LandCover/wiki/gls_spatial) for a specified landcover.
 1. [`LandCoverPlot`](https://github.com/natedemaagd/LandCover/wiki/LandCoverPlot) Plot categorical, continuous, and priority plots.
