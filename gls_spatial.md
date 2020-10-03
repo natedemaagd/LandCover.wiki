@@ -1,4 +1,4 @@
-The function `gls_spatial` function will be the first step in creating a landcover-dependent spatial statistical model. Its main arguments are a `data.frame` (`raster`s must be converted and combined into a `data.frame` before the function can be used; see below for an example how to do this), regression formula, spatial coordinates, and landcover information. It runs a `gls` model using the regression formula, and chooses the best spatial correlation structure from `linear`, `Gaussian`, `Ratio`, `Spherical`, and `Exponential` based on model AIC. See `?gls_spatial()` and `?gls()` for full details.
+The function `gls_spatial` function will be the first step in creating a landcover-dependent spatial statistical model. Its main arguments are a `data.frame` (`raster`s must be converted and combined into a `data.frame` before the function can be used; see below or the documentation for (`rasters_to_dataframe`)[https://github.com/natedemaagd/LandCover/wiki/rasters_to_dataframe] for an example how to do this), regression formula, spatial coordinates, and landcover information. It runs a `gls` model using the regression formula, and chooses the best spatial correlation structure from `linear`, `Gaussian`, `Ratio`, `Spherical`, and `Exponential` based on model AIC. See `?gls_spatial()` and `?gls()` for full details.
 
 
 ## Example
@@ -44,7 +44,7 @@ plot_grid
 ### 1. Starting data
 
 #### 1.1 If you already have a `data.frame`
-Easy! Skip to section [2](https://github.com/natedemaagd/LandCover/wiki/gls_spatial#2-running-the-function) below where we run the regressions
+Easy! Skip to section [2](https://github.com/natedemaagd/LandCover/wiki/gls_spatial#2-running-the-function) below where we run the regressions.
 
 #### 1.2 If you are starting with `raster`s
 If you start with `raster`s instead of a `data.frame`, you'll need to convert and merge them into a `data.frame` for the function to work. Suppose you have four rasters, `raster_terrain`, `raster_landcover`, `raster_temp`, and `raster_ET`. You can use the `rasters_to_dataframe()` function from this package to accomplish this in one step.
