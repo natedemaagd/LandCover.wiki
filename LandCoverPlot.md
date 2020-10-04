@@ -1,4 +1,4 @@
-This function modifies the `ggplot` function from the `ggplot2` package to make plotting rasters easy. There are three types of plots this function can make: [`continuous`](https://github.com/natedemaagd/LandCover/wiki/LandCoverPlot#continuous), [`categorical`](https://github.com/natedemaagd/LandCover/wiki/LandCoverPlot#categorical), and [`priority`](https://github.com/natedemaagd/LandCover/wiki/LandCoverPlot#priority).
+This function modifies the `ggplot` function from the `ggplot2` package to make plotting rasters easy. There are three types of plots this function can make: [`continuous`](https://github.com/natedemaagd/LandCover/wiki/LandCoverPlot#continuous), [`categorical`](https://github.com/natedemaagd/LandCover/wiki/LandCoverPlot#categorical), and [`priority`](https://github.com/natedemaagd/LandCover/wiki/LandCoverPlot#priority). All colors default to the `viridis` color scale, which is both printer and colorblind friendly. See `?LandCoverPlot` and the examples below to see how this can be changed.
 
 
 ### `continuous`
