@@ -8,21 +8,17 @@ set.seed(1)
 library(LandCover); library(ggplot2); library(foreach)
 ```
 
-There are two options for what is returned by this function: ([**1**](https://github.com/natedemaagd/LandCover/wiki/gls_spatial_predict#1-use-the-function-to-return-a-vector-of-predicted-values)) a vector of predicted values you can add to your dataset, or ([**2**](https://github.com/natedemaagd/LandCover/wiki/gls_spatial_predict#2-use-the-function-to-return-a-raster-of-predicted-values)) a raster. We'll show both in this tutorial.
+The function returns a list of six objects: (1) a vector of the predicted values of the dependent variable given current landcover; (2) a vector of the predicted values of the dependent variable assuming invasion of all susceptible landcovers; (3) a vector of the change in predicted values; (3) - (6) rasters corresponding to the vectors (1) to (3).
 
+NOTE: all landcovers that are not invasive or susceptible are given the original values of their dependent variable as their predicted value. This prevents issues when plotting the data, since we do not want to see a change in values for landcovers not being considered in the analysis. Doing this instead of giving them a value of `NA` helps to plot the rasters, where we usually want to color missing values differently than values of 0.
 
-
-
-### 1. Use the function to return a vector of predicted values
-
-Since we already have the data, let's predict the values of the present-day value of `ET` in our example. We specify the dataset, regression results, and the name of the landcover variable in our data. The last parameter, `landcover_val`, accepts either a specific landcover code (i.e. if you want to get predicted values for each pixel after that landcover spreads), or the character string `'ALL'`. We specify `'ALL'` here, which returns a predicted value for each pixel according to its current landcover value.
+The function needs to know our dataset, the regression results from `gls_spatial()`, the name of the landcover variable in the data, what landcover is invasive, what landcover(s) are susceptible to invasion, the name of the dependent variable, and the names of the columns specifying the spatial coordinates within the data. Let's assume landcover `1` is invasive, landcover `2` is susceptible to invasion by landcover `1`, and landcover `3` is unaffected.
 ```r
-dat$ET_predicted_ALL <- gls_spatial_predict(data = dat, reg_results = regression_results,
-                                            landcover_varname = 'landcover', landcover_val = 'ALL')
+pred_values <- gls_spatial_predict(data = dat, regression_results = regression_results,
+                                   landcover_varname = 'landcover', landcover_invasive = 1, landcover_susceptible = 2,
+                                   dep_varname = 'ET', x_coords_varname = 'x', y_coords_varname = 'y')
 ```
-In the example code above, we add a vector called `ET_predicted_ALL` to our `dat` data. The reason we would want the predicted values for the current landcover is because it will provide a better comparison to the predicted values we'll get once we change the landcover. If, instead, we compared *actual* current-day values to future predicted values, we might get some strange results due to measurement error, omitted variables, etc.
-
-If you want, you can check how good of a fit your predicted values are before you continue. All we do is plot the residuals with the code below.
+Let's first look at how well the model predicted `ET` given the current landcover.
 ```r
 plot_PredictedVsActual <- ggplot(data = dat) +
   geom_histogram(aes(x = ET - ET_predicted, fill = as.character(landcover), color = as.character(landcover)),
@@ -35,35 +31,12 @@ plot_PredictedVsActual
 
 <img src="https://github.com/natedemaagd/LandCover/blob/master/Figures/plot_PredictedVsActual.png" alt="plot_PredictedVsActual" width="600">
 
-Overall, we see the model does a good job for both landcover types, with all predicted `ET` values, <img src="https://render.githubusercontent.com/render/math?math=\widehat{ET}">, being within +/-10 units of actual `ET`. This function can also be used to give predicted values, assuming a single landcover covers the entire raster. For instance, if we're concerned only about landcover type `1` (perhaps it's an invasive species that alters `ET` and therefore aquifer recharge, for example), we may just want to get predicted values of `ET` for that landcover assuming it invades each pixel. In that case, we would switch `landcover_val` from `ALL` to `1`:
+Overall, we see the model does a good job for both landcover types, with all predicted `ET` values, <img src="https://render.githubusercontent.com/render/math?math=\widehat{ET}">, being within +/-6 units of actual `ET`. Note that, for landcover `3`, all residuals are 0. This is because it is not susceptible to invasion and thus its `ET` values do not change. The predicted `ET` values are thus simply the actual current values of `ET` for that landcover type.
+
+In the figure below, we plot the predicted change in `ET` after landcover `1` fully invades. Note that `ET` does not change in the areas that either originally had a landcover value of `1`, or have a landcover value of `3` which we assumed was not susceptible to invasion.
+
 ```r
-dat$ET_predicted_lc1 <- gls_spatial_predict(data = dat, reg_results = regression_results,
-                                            landcover_varname = 'landcover', landcover_val = 1)
-```
-All this does is add another column to `dat` with the predicted values of `ET`, assuming each pixel has landcover `1`.
-
-
-
-
-### 2. Use the function to return a raster of predicted values
-
-If you want to plot the results, or you prefer to work with raster calculations, you may opt to return a `raster` object rather than a vector of values. This requires the use of additional parameters in the function, namely `return_raster`, `x_coords`, and `y_coords`. We simply specify `return_raster = TRUE`, which tells the function we want a raster (by default, the function will return a vector), and the names of the `x` and `y` coordinates in the data.
-```r
-# predict ET assuming all pixels are landcover type 1, return raster
-ET_predicted_lc1_raster  <- gls_spatial_predict(data = dat, reg_results = regression_results,
-                                                landcover_varname = 'landcover', landcover_val = 1,
-                                                return_raster = TRUE, x_coords = dat$x, y_coords = dat$y)
-
-# do the same thing, but get predicted values assuming no change in landcover (i.e. specify landcover value as 'ALL')
-ET_predicted_ALL_raster  <- gls_spatial_predict(data = dat, reg_results = regression_results,
-                                                landcover_varname = 'landcover', landcover_val = 'ALL',
-                                                return_raster = TRUE, x_coords = dat$x, y_coords = dat$y)
-
-# create raster with difference between the two rasters above
-ET_predicted_diff <- ET_predicted_lc1_raster - ET_predicted_ALL_raster
-
-# plot the difference raster
-plot(ET_predicted_diff)
+ggplot() + geom_raster(aes(x = dat$x, y = dat$y, fill = pred_values$`Predicted values, change`)) + labs(fill = 'Change in ET')
 ```
 
 ![ET_predicted_change_raster](https://github.com/natedemaagd/LandCover/blob/master/Figures/ET_predicted_change_raster.png)
