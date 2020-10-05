@@ -6,3 +6,4 @@ These functions are listed in the suggested order for your workflow. The example
 1. [`gls_spatial`](https://github.com/natedemaagd/LandCover/wiki/gls_spatial) Run a spatial GLS model that chooses the best correlation structure based on model AIC.
 1. [`gls_spatial_predict`](https://github.com/natedemaagd/LandCover/wiki/gls_spatial_predict) Predict values using results from [`gls_spatial`](https://github.com/natedemaagd/LandCover/wiki/gls_spatial) for a specified landcover.
 1. [`LandCoverPlot`](https://github.com/natedemaagd/LandCover/wiki/LandCoverPlot) Plot categorical, continuous, and priority plots.
+1. [`LandCoverSpread`](https://github.com/natedemaagd/LandCover/wiki/LandCoverSpread) Run a simulation of landcover spread and associated changes to the dependent variable.
