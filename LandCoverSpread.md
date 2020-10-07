@@ -7,7 +7,7 @@ In the code below, we create a raster of the landcover data, then run the simula
 lc_raster <- rasterFromXYZ(dat[c('x', 'y', 'landcover')])
 
 # run landcover simulation
-landcover_sim <- LandCoverSpread(infest_val = 1, suscep_val = 2, spread_rate = 0.05, birdcell = 0, simlength = 10,
+landcover_sim <- LandCoverSpread(infest_val = 1, suscep_val = 2, spread_rate = 0.05, birdcell = 0, simlength = 15,
                                  simulation_count = 100,  lc_raster = lc_raster,
                                  dep_var_raster_initial = pred_values$`Predicted values raster, current landcover`,
                                  dep_var_raster_pred = pred_values$`Predicted values raster, post-invasion`,
