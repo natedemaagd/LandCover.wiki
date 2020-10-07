@@ -25,8 +25,8 @@ Each numbered section represents a separate function to be created. A green chec
 1. :heavy_check_mark: Plotting function
    * Function should take a raster and plot its values in ggplot, automatically formatted and polished.
    * Expand in future to allow for plotting not only values, but also priority categories (or make this its own plot function?)
-   * :construction: Fix so that you have the option of graying out values of 0 
-1. :construction: Invasion simulation
+   * :heavy_check_mark: Fix so that you have the option of graying out values of 0 
+1. :heavy_check_mark: Invasion simulation
    * Create both snapshot and time series of invasion over a period of time specified by the user
       * Use Jonathan Page’s simulation code for time series
    * This section may be complicated behind the scenes with coding it, but should be pretty straight forward for the user. Only inputs will be the initial land cover raster, specifying land covers to spread, land covers that are susceptible to spread, and the annual spread rate
