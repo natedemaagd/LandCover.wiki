@@ -18,15 +18,16 @@ Each numbered section represents a separate function to be created. A green chec
       * It may be easiest for the user to take care of this. The function itself will return an error if there are too many data points for the amount of RAM the user has. Then, it can be left up to the user to make sure they provide a representative sample of data. Trying to automate this might cause issues in certain cases due to things beyond our control (size of data, choosing how a sample is decided, capabilities of users’ computers, etc.).
    * Output regression results
       * User will be responsible for converting it to a publishable regression table using a package like stargazer
-1. :heavy_check_mark: Prediction function
+1. :heavy_check_mark: [Prediction function](https://github.com/natedemaagd/LandCover/wiki/gls_spatial_predict)
    * Function that predicts the values of the dependent variable using the regression results above, for a given landcover.
    * User should use this to predict current expected values of the dependent variable, and also to predict again when the landcover changes. How this is done it outlined in the wiki page for the function `gls_spatial_predict`.
    * Option to output either a vector to add to a `data.frame` or a `raster`
-1. :heavy_check_mark: Plotting function
+1. :heavy_check_mark: [Plotting function](https://github.com/natedemaagd/LandCover/wiki/LandCoverPlot)
    * Function should take a raster and plot its values in ggplot, automatically formatted and polished.
    * Expand in future to allow for plotting not only values, but also priority categories (or make this its own plot function?)
-   * :heavy_check_mark: Fix so that you have the option of graying out values of 0 
-1. :heavy_check_mark: Invasion simulation
+   * :heavy_check_mark: Fix so that you have the option of graying out values of 0
+   * :heavy_check_mark: Add [timelapse function](https://github.com/natedemaagd/LandCover/wiki/SimulationPlots) separately
+1. :heavy_check_mark: [Invasion simulation](https://github.com/natedemaagd/LandCover/wiki/LandCoverSpread)
    * Create both snapshot and time series of invasion over a period of time specified by the user
       * Use Jonathan Page’s simulation code for time series
    * This section may be complicated behind the scenes with coding it, but should be pretty straight forward for the user. Only inputs will be the initial land cover raster, specifying land covers to spread, land covers that are susceptible to spread, and the annual spread rate
