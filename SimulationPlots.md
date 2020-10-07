@@ -3,9 +3,8 @@ This function creates plots of the spread of landcover and the dependent variabl
 ```r
 # create plots
 simulation_plots <- SimulationPlots(sim_results = landcover_sim, infest_val = 1, dep_var_label = 'Change in ET',
-                                    dep_var_modified_label = 'Change in\nmodified ET',
-                                    font_size = 15, color_labels = c('ET', 'Modified ET'), flip_colors = TRUE,
-                                    n_grid = 4)
+                                    dep_var_modified_label = 'Change in\nmodified ET', font_size = 15,
+                                    color_labels = c('ET', 'Modified ET'), flip_colors = TRUE, n_grid = 6)
 ```
 
 Unless `n_grid` is specified, the function returns a list with four elements
