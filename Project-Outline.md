@@ -31,8 +31,4 @@ Each numbered section represents a separate function to be created. A green chec
    * Create both snapshot and time series of invasion over a period of time specified by the user
       * Use Jonathan Page’s simulation code for time series
    * This section may be complicated behind the scenes with coding it, but should be pretty straight forward for the user. Only inputs will be the initial land cover raster, specifying land covers to spread, land covers that are susceptible to spread, and the annual spread rate
-1. :no_entry: Water yield and recharge calculations
-   * Automatically generate values, along with priority categories/breaks
-      * Number of breaks can be determined by the user
-   * It should be easy to automatically generate the line graphs, but other than that this should probably mostly output data.frames or rasters so the user can customize maps and figures to match their needs
-      * Automating the scaling, etc. can be difficult, especially since it wouldn’t allow the user to customize things like legends
+1. :construction: Aggregator function to sum values of simulation over time. (Just add to simulation function?)
