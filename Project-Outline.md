@@ -31,4 +31,4 @@ Each numbered section represents a separate function to be created. A green chec
    * Create both snapshot and time series of invasion over a period of time specified by the user
       * Use Jonathan Page’s simulation code for time series
    * This section may be complicated behind the scenes with coding it, but should be pretty straight forward for the user. Only inputs will be the initial land cover raster, specifying land covers to spread, land covers that are susceptible to spread, and the annual spread rate
-1. :construction: Aggregator function to sum values of simulation over time. (Just add to simulation function?)
+1. :heavy_check_mark: Aggregator function to sum values of simulation over time. (Just added to simulation function)
