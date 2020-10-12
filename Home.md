@@ -7,5 +7,5 @@ These functions are listed in the suggested order for your workflow. The example
 1. [`gls_spatial_predict`](https://github.com/natedemaagd/LandCover/wiki/gls_spatial_predict) Predict values using results from [`gls_spatial`](https://github.com/natedemaagd/LandCover/wiki/gls_spatial) for a specified landcover.
 1. [`LandCoverPlot`](https://github.com/natedemaagd/LandCover/wiki/LandCoverPlot) Plot categorical, continuous, and priority plots.
 1. [`LandCoverSpread`](https://github.com/natedemaagd/LandCover/wiki/LandCoverSpread) Run a simulation of landcover spread and associated changes to the dependent variable.
-1. ['unit_converter`](https://github.com/natedemaagd/LandCover/wiki/unit_converter) Converts all dependent variable raster values according to a specified value using results from [`LandCoverSpread`](https://github.com/natedemaagd/LandCover/wiki/LandCoverSpread).
+1. [`unit_converter`](https://github.com/natedemaagd/LandCover/wiki/unit_converter) Converts all dependent variable raster values according to a specified value using results from [`LandCoverSpread`](https://github.com/natedemaagd/LandCover/wiki/LandCoverSpread).
 1. [`SimulationPlots`](https://github.com/natedemaagd/LandCover/wiki/SimulationPlots) Plot figures associated with the [`LandCoverSpread`](https://github.com/natedemaagd/LandCover/wiki/LandCoverSpread) function.
