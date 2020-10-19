@@ -69,16 +69,18 @@ We specify the name of the landcover variable in our data, and which types of la
 
 The function may take a significant amount of time to complete if you have large datasets, even when the function is run in parallel. Depending on the capabilities of your system, the data may be too large to complete the function. You will get an error if this occurs, and you'll have to reduce the size using a representative sample of your data (which is up to you to determine). As each landcover type is completed, the function will return a message such as `"Completed landcover 1 at 2020-09-21 12:27:50"` so you know how far along it is. Once it is done running all the regressions, it will compare the `AIC` of all models within each landcover type, and keep only the best model with the lowest `AIC`. If all models return `NA`, the log likelihood function failed to converge for all correlation structures. If this happens you may try increasing the number of iterations using the `maxIter` or `msMaxIter` options, or decrease the model sensitivity with the `tolerance` option. See `?gls()` or `?gls_spatial()` for more information.
 
+When the function finishes running, it will return a list. The first element of the list is another list: these will be the regression results, one for each specified landcover type. The second element is a residual density plot, described below.
+
 Once the function is done, if you're curious, you can check which correlation structure was best for each of the landcovers:
 ```r
-regression_results[[1]]$modelStruct$corStruct
-regression_results[[2]]$modelStruct$corStruct
+regression_results$`Regression results`$`1`$modelStruct$corStruct
+regression_results$`Regression results`$`2`$modelStruct$corStruct
 ```
 
 You can also get the regression results with the standard `summary` function:
 ```r
-summary(regression_results[[1]])
-summary(regression_results[[2]])
+summary(regression_results$`Regression results`$`1`)
+summary(regression_results$`Regression results`$`2`)
 ```
 
 To see the effect of the spatial correlation (and difference between `lm()` and `gls()` in general), compare these results to the results of the linear model:
@@ -86,3 +88,10 @@ To see the effect of the spatial correlation (and difference between `lm()` and 
 summary(lm(data = dat[dat$landcover == 1,], formula = ET ~ elevation + temp))
 summary(lm(data = dat[dat$landcover == 2,], formula = ET ~ elevation + temp))
 ```
+
+The residual density plot, the second list element in the function output, shows a distribution of residuals for each landcover type. It can be viewed by running
+```r
+plot(regression_results$`Residuals plot`)
+```
+
+<img src="https://github.com/natedemaagd/LandCover/blob/master/Figures/residPlot.png" alt="raster_plots" width="600">
