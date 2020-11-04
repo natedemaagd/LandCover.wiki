@@ -32,6 +32,7 @@ Each numbered section represents a separate function to be created. A green chec
       * Use Jonathan Page’s simulation code for time series
    * This section may be complicated behind the scenes with coding it, but should be pretty straight forward for the user. Only inputs will be the initial land cover raster, specifying land covers to spread, land covers that are susceptible to spread, and the annual spread rate
 1. :heavy_check_mark: Aggregator function to sum values of simulation over time. (Just added to simulation function)
-1. :heavy_check_mark: Create function that wraps all individual functions together
+1. :heavy_check_mark: [fullSimulation](https://github.com/natedemaagd/LandCover/wiki/fullSimulation)
+   *Create function that wraps all individual functions together
    * This can be used to quickly run a full project with minimal input required from the user.
 
