@@ -31,7 +31,7 @@ plot_PredictedVsActual
 
 <img src="https://github.com/natedemaagd/LandCover/blob/master/Figures/plot_PredictedVsActual.png" alt="plot_PredictedVsActual" width="600">
 
-Overall, we see the model does a good job for both landcover types, with all predicted `ET` values, <img src="https://render.githubusercontent.com/render/math?math=\widehat{ET}">, being within +/-6 units of actual `ET`. Note that, for landcover `3`, all residuals are 0. This is because it is not susceptible to invasion and thus its `ET` values do not change. The predicted `ET` values are thus simply the actual current values of `ET` for that landcover type.
+Overall, we see the model does a good job for both landcover types, with all predicted `ET` values, <img src="https://render.githubusercontent.com/render/math?math=\widehat{ET}">, being within +/-6 units of actual `ET` (or, within about 10% of the median value of ET). Note that, for landcover `3`, all residuals are 0. This is because it is not susceptible to invasion and thus its `ET` values do not change. The predicted `ET` values are thus simply the actual current values of `ET` for that landcover type.
 
 In the figure below, we plot the predicted change in `ET` after landcover `1` fully invades. Note that `ET` does not change in the areas that either originally had a landcover value of `1`, or have a landcover value of `3` which we assumed was not susceptible to invasion.
 
