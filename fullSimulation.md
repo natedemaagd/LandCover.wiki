@@ -18,12 +18,9 @@ dat$ET        <- with(dat, (   -0.4*(-2*temp       + 0.5*y - 1.0*x + ifelse(land
 # run function
 fullSim <- fullSimulation(data                  = dat,
                           landcover_varname     = 'landcover',
-                          landcover_vec         = c(1,2),
                           landcover_invasive    = 1,
                           landcover_susceptible = 2,
                           reg_formula           = ET ~ elevation + temp,
-                          error_formula         = ~x+y,
-                          dep_varname           = 'ET',
                           x_coords_varname      = 'x',
                           y_coords_varname      = 'y',
                           spread_rate           = 0.05,
